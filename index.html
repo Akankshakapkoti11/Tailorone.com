@@ -1,909 +1,1189 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TailorOne – Premium Laundry & Tailoring</title>
-  <meta name="description" content="Luxury laundry, dry cleaning, and tailoring with free pickup & delivery. Track your order in real-time!"/>
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="TailorOne – Premium Laundry & Tailoring"/>
-  <meta property="og:description" content="Transform your wardrobe with expert care and real-time tracking."/>
-  <meta property="og:image" content="https://tailorone.co.in/og-image.jpg"/>
-  <meta property="og:url" content="https://tailorone.co.in"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TailorOne – Premium Laundry & Tailoring</title>
+    <meta
+      name="description"
+      content="Luxury laundry, dry cleaning, and tailoring with free pickup & delivery. Track your order in real-time!"
+    />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="TailorOne – Premium Laundry & Tailoring"
+    />
+    <meta
+      property="og:description"
+      content="Transform your wardrobe with expert care and real-time tracking."
+    />
+    <meta property="og:image" content="https://tailorone.co.in/og-image.jpg" />
+    <meta property="og:url" content="https://tailorone.co.in" />
 
-  <!-- GSAP & Three.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Google Maps API -->
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
-  <style>
-    :root {
-      --primary: #4F46E5; /* Vibrant indigo */
-      --secondary: #10B981; /* Fresh green */
-      --light: #F8FAFC;
-      --dark: #1E293B;
-      --gray: #64748B;
-      --accent: #FBBF24; /* Gold for stars */
-      --dark-bg: #0F172A;
-      --dark-text: #E2E8F0;
-    }
+    <!-- GSAP & Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--light);
-      color: var(--dark);
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background 0.3s, color 0.3s;
-    }
-    body.dark-mode {
-      background: var(--dark-bg);
-      color: var(--dark-text);
-    }
+    <!-- Google Maps API -->
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAOVYRIgupAurZup5y1PRh8Ismb1A3lLao&libraries=places&callback=initMap">
+    </script>
 
-    /* Smooth Scroll */
-    html { scroll-behavior: smooth; }
+    <style>
+      :root {
+        --primary: #4f46e5; /* Vibrant indigo */
+        --secondary: #10b981; /* Fresh green */
+        --light: #f8fafc;
+        --dark: #1e293b;
+        --gray: #64748b;
+        --accent: #fbbf24; /* Gold for stars */
+        --dark-bg: #0f172a;
+        --dark-text: #e2e8f0;
+      }
 
-    /* Header */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(12px);
-      z-index: 1000;
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
-    body.dark-mode header { background: rgba(15,23,42,0.95); }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .logo span { color: var(--secondary); }
-    nav a {
-      margin-left: 2rem;
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 600;
-      transition: color 0.3s;
-    }
-    body.dark-mode nav a { color: var(--dark-text); }
-    nav a:hover { color: var(--secondary); }
-    .dark-toggle {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--dark);
-    }
-    body.dark-mode .dark-toggle { color: var(--dark-text); }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition: background 0.3s, color 0.3s;
+      }
+      body.dark-mode {
+        background: var(--dark-bg);
+        color: var(--dark-text);
+      }
 
-    /* Sticky CTA Bar */
-    .sticky-cta {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--primary);
-      color: white;
-      padding: 1rem;
-      text-align: center;
-      z-index: 999;
-      transform: translateY(100%);
-      transition: transform 0.3s;
-    }
-    .sticky-cta.visible { transform: translateY(0); }
-    .sticky-cta .btn { margin: 0 1rem; }
-    body.dark-mode .sticky-cta { background: var(--secondary); }
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
 
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-    }
-    #hero-canvas {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
-    .hero-overlay {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(79,70,229,0.6), rgba(139,92,246,0.6));
-      z-index: -1;
-    }
-    .hero-content {
-      max-width: 800px;
-      padding: 2rem;
-      color: white;
-    }
-    .hero h1 {
-      font-size: 4.5rem;
-      font-family: 'Playfair Display', serif;
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-    }
-    .hero p {
-      font-size: 1.4rem;
-      margin-bottom: 2rem;
-      opacity: 0.9;
-    }
-    .btn {
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      background: var(--secondary);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s;
-      box-shadow: 0 6px 20px rgba(16,185,129,0.4);
-      cursor: pointer;
-    }
-    .btn:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(16,185,129,0.6);
-    }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid white;
-      margin-left: 1rem;
-    }
-    .btn-outline:hover {
-      background: white;
-      color: var(--primary);
-    }
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        z-index: 1000;
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+      body.dark-mode header {
+        background: rgba(15, 23, 42, 0.95);
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .logo span {
+        color: var(--secondary);
+      }
+      nav a {
+        margin-left: 2rem;
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+      body.dark-mode nav a {
+        color: var(--dark-text);
+      }
+      nav a:hover {
+        color: var(--secondary);
+      }
+      .dark-toggle {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--dark);
+      }
+      body.dark-mode .dark-toggle {
+        color: var(--dark-text);
+      }
 
-    /* Booking Wizard */
-    .booking-wizard {
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      max-width: 500px;
-      margin: 2rem auto;
-      position: relative;
-      overflow: hidden;
-    }
-    body.dark-mode .booking-wizard { background: var(--dark); }
-    .wizard-step {
-      display: none;
-    }
-    .wizard-step.active { display: block; animation: slideIn 0.5s; }
-    @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
-    .wizard-step h3 { font-size: 1.5rem; margin-bottom: 1rem; }
-    .wizard-step input,
-    .wizard-step select,
-    .wizard-step textarea {
-      width: 100%;
-      padding: 0.8rem;
-      margin: 0.5rem 0;
-      border: 1px solid var(--gray);
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    body.dark-mode .wizard-step input,
-    body.dark-mode .wizard-step select,
-    body.dark-mode .wizard-step textarea { background: var(--dark-bg); color: var(--dark-text); border-color: var(--dark-text); }
-    .wizard-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
-    .progress-bar {
-      height: 5px;
-      background: var(--gray);
-      border-radius: 5px;
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-    .progress-bar div {
-      height: 100%;
-      background: var(--secondary);
-      width: 0;
-      transition: width 0.3s;
-    }
-    .pricing-preview {
-      margin-top: 1rem;
-      padding: 1rem;
-      background: var(--light);
-      border-radius: 8px;
-      font-size: 1rem;
-      color: var(--primary);
-    }
-    body.dark-mode .pricing-preview { background: var(--dark-bg); }
+      /* Sticky CTA Bar */
+      .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        z-index: 999;
+        transform: translateY(100%);
+        transition: transform 0.3s;
+      }
+      .sticky-cta.visible {
+        transform: translateY(0);
+      }
+      .sticky-cta .btn {
+        margin: 0 1rem;
+      }
+      body.dark-mode .sticky-cta {
+        background: var(--secondary);
+      }
 
-    /* Tracker Section */
-    .tracker {
-      background: var(--light);
-      padding: 6rem 5%;
-    }
-    body.dark-mode .tracker { background: var(--dark-bg); }
-    #map {
-      height: 400px;
-      width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      margin-top: 2rem;
-    }
-    .tracker-form {
-      max-width: 500px;
-      margin: 0 auto 2rem;
-      display: flex;
-      gap: 1rem;
-    }
-    .tracker-form input {
-      flex: 1;
-      padding: 0.8rem;
-      border: 1px solid var(--gray);
-      border-radius: 8px;
-      font-size: 1rem;
-    }
-    body.dark-mode .tracker-form input { background: var(--dark-bg); color: var(--dark-text); border-color: var(--dark-text); }
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      #hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 70, 229, 0.6),
+          rgba(139, 92, 246, 0.6)
+        );
+        z-index: -1;
+      }
+      .hero-content {
+        max-width: 800px;
+        padding: 2rem;
+        color: white;
+      }
+      .hero h1 {
+        font-size: 4.5rem;
+        font-family: "Playfair Display", serif;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+      }
+      .hero p {
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+      .btn {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: var(--secondary);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        cursor: pointer;
+      }
+      .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.6);
+      }
+      .btn-outline {
+        background: transparent;
+        border: 2px solid white;
+        margin-left: 1rem;
+      }
+      .btn-outline:hover {
+        background: white;
+        color: var(--primary);
+      }
 
-    /* Floating WhatsApp */
-    .whatsapp-float {
-      position: fixed;
-      bottom: 80px;
-      right: 20px;
-      background: #25D366;
-      color: white;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      box-shadow: 0 6px 20px rgba(37,211,102,0.4);
-      z-index: 1000;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
-      70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
-      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
-    }
+      /* Booking Wizard */
+      .booking-wizard {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        max-width: 500px;
+        margin: 2rem auto;
+        position: relative;
+        overflow: hidden;
+      }
+      body.dark-mode .booking-wizard {
+        background: var(--dark);
+      }
+      .wizard-step {
+        display: none;
+      }
+      .wizard-step.active {
+        display: block;
+        animation: slideIn 0.5s;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .wizard-step h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .wizard-step input,
+      .wizard-step select,
+      .wizard-step textarea {
+        width: 100%;
+        padding: 0.8rem;
+        margin: 0.5rem 0;
+        border: 1px solid var(--gray);
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+      body.dark-mode .wizard-step input,
+      body.dark-mode .wizard-step select,
+      body.dark-mode .wizard-step textarea {
+        background: var(--dark-bg);
+        color: var(--dark-text);
+        border-color: var(--dark-text);
+      }
+      .wizard-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+      }
+      .progress-bar {
+        height: 5px;
+        background: var(--gray);
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+      }
+      .progress-bar div {
+        height: 100%;
+        background: var(--secondary);
+        width: 0;
+        transition: width 0.3s;
+      }
+      .pricing-preview {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: var(--light);
+        border-radius: 8px;
+        font-size: 1rem;
+        color: var(--primary);
+      }
+      body.dark-mode .pricing-preview {
+        background: var(--dark-bg);
+      }
 
-    /* How It Works */
-    .section { padding: 6rem 5%; }
-    .section-title {
-      text-align: center;
-      font-size: 3rem;
-      margin-bottom: 3rem;
-      color: var(--dark);
-      font-family: 'Playfair Display', serif;
-    }
-    body.dark-mode .section-title { color: var(--dark-text); }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-    .step {
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    body.dark-mode .step { background: var(--dark); }
-    .step:hover {
-      transform: scale(1.05);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-    }
-    .step i {
-      font-size: 3.5rem;
-      color: var(--primary);
-      margin-bottom: 1rem;
-      transition: transform 0.3s;
-    }
-    .step:hover i { transform: rotate(10deg); }
-    .step h3 { margin: 1rem 0; color: var(--primary); }
+      /* Tracker Section */
+      .tracker {
+        background: var(--light);
+        padding: 6rem 5%;
+      }
+      body.dark-mode .tracker {
+        background: var(--dark-bg);
+      }
+      #map {
+        height: 400px;
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-top: 2rem;
+      }
+      .tracker-form {
+        max-width: 500px;
+        margin: 0 auto 2rem;
+        display: flex;
+        gap: 1rem;
+      }
+      .tracker-form input {
+        flex: 1;
+        padding: 0.8rem;
+        border: 1px solid var(--gray);
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+      body.dark-mode .tracker-form input {
+        background: var(--dark-bg);
+        color: var(--dark-text);
+        border-color: var(--dark-text);
+      }
 
-    /* Services */
-    .services { background: var(--light); }
-    body.dark-mode .services { background: var(--dark-bg); }
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 2rem;
-    }
-    .service {
-      perspective: 1000px;
-      height: 220px;
-    }
-    .service-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.6s;
-      transform-style: preserve-3d;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    }
-    body.dark-mode .service-inner { background: var(--dark); }
-    .service:hover .service-inner { transform: rotateY(180deg); }
-    .service-front, .service-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 1.5rem;
-    }
-    .service-back {
-      transform: rotateY(180deg);
-      background: var(--primary);
-      color: white;
-      font-size: 0.9rem;
-    }
-    .service i { font-size: 2.5rem; margin-bottom: 0.5rem; }
+      /* Floating WhatsApp */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        background: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        z-index: 1000;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
 
-    /* Testimonials */
-    .testimonials {
-      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
-    }
-    body.dark-mode .testimonials { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
-    .testimonial-slider {
-      max-width: 900px;
-      margin: 0 auto;
-      position: relative;
-      overflow: hidden;
-    }
-    .testimonial {
-      text-align: center;
-      padding: 2rem;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.5s;
-    }
-    .testimonial.active { display: flex; opacity: 1; align-items: center; gap: 1rem; }
-    .testimonial img {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--secondary);
-    }
-    .stars { color: var(--accent); margin-bottom: 1rem; font-size: 1.5rem; }
-    .slider-nav {
-      position: absolute;
-      top: 50%;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      transform: translateY(-50%);
-    }
-    .slider-nav button {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-      border-radius: 50%;
-      transition: 0.3s;
-    }
-    .slider-nav button:hover { background: var(--secondary); }
+      /* How It Works */
+      .section {
+        padding: 6rem 5%;
+      }
+      .section-title {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 3rem;
+        color: var(--dark);
+        font-family: "Playfair Display", serif;
+      }
+      body.dark-mode .section-title {
+        color: var(--dark-text);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .step {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      body.dark-mode .step {
+        background: var(--dark);
+      }
+      .step:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      }
+      .step i {
+        font-size: 3.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        transition: transform 0.3s;
+      }
+      .step:hover i {
+        transform: rotate(10deg);
+      }
+      .step h3 {
+        margin: 1rem 0;
+        color: var(--primary);
+      }
 
-    /* CTA */
-    .cta {
-      background: var(--primary);
-      color: white;
-      text-align: center;
-      padding: 5rem 5%;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.2), transparent);
-      transform: rotate(45deg);
-    }
-    .cta h2 { font-size: 3rem; margin-bottom: 1.5rem; position: relative; }
-    .cta p { font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9; position: relative; }
+      /* Services */
+      .services {
+        background: var(--light);
+      }
+      body.dark-mode .services {
+        background: var(--dark-bg);
+      }
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+      }
+      .service {
+        perspective: 1000px;
+        height: 220px;
+      }
+      .service-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      body.dark-mode .service-inner {
+        background: var(--dark);
+      }
+      .service:hover .service-inner {
+        transform: rotateY(180deg);
+      }
+      .service-front,
+      .service-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem;
+      }
+      .service-back {
+        transform: rotateY(180deg);
+        background: var(--primary);
+        color: white;
+        font-size: 0.9rem;
+      }
+      .service i {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
 
-    /* Footer */
-    footer {
-      background: var(--dark);
-      color: white;
-      text-align: center;
-      padding: 3rem 5%;
-    }
-    footer a { color: var(--secondary); text-decoration: none; }
-    body.dark-mode footer a { color: var(--accent); }
+      /* Testimonials */
+      .testimonials {
+        background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      }
+      body.dark-mode .testimonials {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      }
+      .testimonial-slider {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+      }
+      .testimonial {
+        text-align: center;
+        padding: 2rem;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+      .testimonial.active {
+        display: flex;
+        opacity: 1;
+        align-items: center;
+        gap: 1rem;
+      }
+      .testimonial img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--secondary);
+      }
+      .stars {
+        color: var(--accent);
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+      .slider-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        transform: translateY(-50%);
+      }
+      .slider-nav button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .slider-nav button:hover {
+        background: var(--secondary);
+      }
 
-    /* Accessibility */
-    a:focus, button:focus, input:focus, select:focus, textarea:focus {
-      outline: 3px solid var(--secondary);
-      outline-offset: 2px;
-    }
+      /* CTA */
+      .cta {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 5rem 5%;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transform: rotate(45deg);
+      }
+      .cta h2 {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+      .cta p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        position: relative;
+      }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.8rem; }
-      .hero { padding: 2rem; }
-      nav { display: none; }
-      .btn-outline { margin: 1rem 0 0; }
-      .booking-wizard, .tracker-form { max-width: 100%; }
-      .testimonial { flex-direction: column; }
-      .testimonial img { margin-bottom: 1rem; }
-      .sticky-cta .btn { margin: 0.5rem; }
-      #map { height: 300px; }
-    }
-  </style>
-</head>
-<body>
-  <!-- Sticky CTA Bar -->
-  <div class="sticky-cta">
-    <a href="#booking" class="btn">Book Now</a>
-    <a href="https://wa.me/919876543210" class="btn btn-outline">WhatsApp</a>
-    <a href="tel:+919876543210" class="btn btn-outline">Call</a>
-  </div>
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        text-align: center;
+        padding: 3rem 5%;
+      }
+      footer a {
+        color: var(--secondary);
+        text-decoration: none;
+      }
+      body.dark-mode footer a {
+        color: var(--accent);
+      }
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/919876543210" class="whatsapp-float" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
+      /* Accessibility */
+      a:focus,
+      button:focus,
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid var(--secondary);
+        outline-offset: 2px;
+      }
 
-  <!-- Header -->
-  <header>
-    <div class="logo">Tailor<span>One</span></div>
-    <nav>
-      <a href="#how">How It Works</a>
-      <a href="#services">Services</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#booking">Book Now</a>
-      <a href="#tracker">Track Order</a>
-      <button class="dark-toggle" aria-label="Toggle dark mode" onclick="toggleDarkMode()">
-        <i class="fas fa-moon"></i>
-      </button>
-    </nav>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <canvas id="hero-canvas"></canvas>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h1>Revive Your <span style="color:#10B981">Wardrobe</span></h1>
-      <p>Premium laundry & tailoring with real-time tracking. 20% OFF first order!</p>
-      <div>
-        <a href="#booking" class="btn">Get Started</a>
-        <a href="tel:+919876543210" class="btn btn-outline">Call Us</a>
-      </div>
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .hero {
+          padding: 2rem;
+        }
+        nav {
+          display: none;
+        }
+        .btn-outline {
+          margin: 1rem 0 0;
+        }
+        .booking-wizard,
+        .tracker-form {
+          max-width: 100%;
+        }
+        .testimonial {
+          flex-direction: column;
+        }
+        .testimonial img {
+          margin-bottom: 1rem;
+        }
+        .sticky-cta .btn {
+          margin: 0.5rem;
+        }
+        #map {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta">
+      <a href="#booking" class="btn">Book Now</a>
+      <a href="https://wa.me/919876543210" class="btn btn-outline">WhatsApp</a>
+      <a href="tel:+919876543210" class="btn btn-outline">Call</a>
     </div>
-  </section>
 
-  <!-- Booking Wizard -->
-  <section class="booking-wizard" id="booking">
-    <div class="progress-bar"><div></div></div>
-    <div class="wizard-step active" data-step="1">
-      <h3>Step 1: Your Details</h3>
-      <input type="text" placeholder="Full Name" aria-label="Full Name" required>
-      <input type="tel" placeholder="Phone Number" aria-label="Phone Number" required>
-      <input type="text" placeholder="Address" aria-label="Address" required>
-      <div class="wizard-nav">
-        <button type="button" class="btn" onclick="nextStep(2)">Next</button>
-      </div>
-    </div>
-    <div class="wizard-step" data-step="2">
-      <h3>Step 2: Choose Service</h3>
-      <select id="service" aria-label="Select Service" required>
-        <option value="" disabled selected>Select Service</option>
-        <option value="wash">Wash & Fold (₹100/kg)</option>
-        <option value="dry">Dry Cleaning (₹200/item)</option>
-        <option value="eco">Eco Wash (₹150/kg)</option>
-        <option value="alter">Alterations (₹300/item)</option>
-        <option value="custom">Custom Tailoring (₹500/item)</option>
-      </select>
-      <input type="number" id="quantity" placeholder="Quantity (e.g., 2 kg or items)" aria-label="Quantity" min="1" required>
-      <div class="pricing-preview">Estimated Cost: ₹0</div>
-      <div class="wizard-nav">
-        <button type="button" class="btn btn-outline" onclick="prevStep(1)">Back</button>
-        <button type="button" class="btn" onclick="nextStep(3)">Next</button>
-      </div>
-    </div>
-    <div class="wizard-step" data-step="3">
-      <h3>Step 3: Schedule & Notes</h3>
-      <input type="datetime-local" aria-label="Pickup Time" required>
-      <textarea placeholder="Special Instructions (e.g., delicate fabrics)" aria-label="Special Instructions" rows="4"></textarea>
-      <div class="pricing-preview">Estimated Cost: ₹0</div>
-      <div class="wizard-nav">
-        <button type="button" class="btn btn-outline" onclick="prevStep(2)">Back</button>
-        <button type="button" class="btn" onclick="submitBooking()">Book Now</button>
-      </div>
-    </div>
-  </section>
+    <!-- Floating WhatsApp -->
+    <a
+      href="https://wa.me/919876543210"
+      class="whatsapp-float"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
 
-  <!-- Tracker Section -->
-  <section class="section tracker" id="tracker">
-    <h2 class="section-title">Track Your Order</h2>
-    <div class="tracker-form">
-      <input type="text" id="orderId" placeholder="Enter Order ID" aria-label="Order ID">
-      <button class="btn" onclick="loadTracking()">Track</button>
-    </div>
-    <div id="map"></div>
-  </section>
+    <!-- Header -->
+    <header>
+      <div class="logo">Tailor<span>One</span></div>
+      <nav>
+        <a href="#how">How It Works</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#booking">Book Now</a>
+        <a href="#tracker">Track Order</a>
+        <button
+          class="dark-toggle"
+          aria-label="Toggle dark mode"
+          onclick="toggleDarkMode()"
+        >
+          <i class="fas fa-moon"></i>
+        </button>
+      </nav>
+    </header>
 
-  <!-- How It Works -->
-  <section class="section" id="how">
-    <h2 class="section-title">How It Works</h2>
-    <div class="steps">
-      <div class="step">
-        <i class="fas fa-calendar-alt"></i>
-        <h3>Schedule</h3>
-        <p>Pick a time. We arrive at your door.</p>
-      </div>
-      <div class="step">
-        <i class="fas fa-tshirt"></i>
-        <h3>Clean & Tailor</h3>
-        <p>Expert wash or tailoring with care.</p>
-      </div>
-      <div class="step">
-        <i class="fas fa-truck"></i>
-        <h3>Delivered</h3>
-        <p>Fresh clothes, delivered fast.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section services" id="services">
-    <h2 class="section-title">Our Services</h2>
-    <div class="service-grid">
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-soap"></i>
-            <h3>Wash & Fold</h3>
-          </div>
-          <div class="service-back">
-            <p>Laundry done right, folded perfectly.</p>
-          </div>
-        </div>
-      </div>
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-snowflake"></i>
-            <h3>Dry Cleaning</h3>
-          </div>
-          <div class="service-back">
-            <p>Delicate care for your finest wear.</p>
-          </div>
-        </div>
-      </div>
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-leaf"></i>
-            <h3>Eco Wash</h3>
-          </div>
-          <div class="service-back">
-            <p>Sustainable cleaning, planet-friendly.</p>
-          </div>
-        </div>
-      </div>
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-cut"></i>
-            <h3>Alterations</h3>
-          </div>
-          <div class="service-back">
-            <p>Perfect fits with expert adjustments.</p>
-          </div>
-        </div>
-      </div>
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-ruler"></i>
-            <h3>Custom Tailoring</h3>
-          </div>
-          <div class="service-back">
-            <p>Bespoke fits crafted just for you.</p>
-          </div>
-        </div>
-      </div>
-      <div class="service">
-        <div class="service-inner">
-          <div class="service-front">
-            <i class="fas fa-shipping-fast"></i>
-            <h3>Pickup & Delivery</h3>
-          </div>
-          <div class="service-back">
-            <p>Doorstep service, hassle-free.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="section testimonials" id="testimonials">
-    <h2 class="section-title">Loved by Customers</h2>
-    <div class="testimonial-slider">
-      <div class="testimonial active">
-        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Aman Raj">
+    <!-- Hero -->
+    <section class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Revive Your <span style="color: #10b981">Wardrobe</span></h1>
+        <p>
+          Premium laundry & tailoring with real-time tracking. 20% OFF first
+          order!
+        </p>
         <div>
-          <div class="stars">★★★★★</div>
-          <p>"Laundry back in a day, perfectly folded!"</p>
-          <strong>— Aman Raj</strong>
+          <a href="#booking" class="btn">Get Started</a>
+          <a href="tel:+919876543210" class="btn btn-outline">Call Us</a>
         </div>
       </div>
-      <div class="testimonial">
-        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>"My jeans fit like a dream now!"</p>
-          <strong>— Priya Sharma</strong>
+    </section>
+
+    <!-- Booking Wizard -->
+    <section class="booking-wizard" id="booking">
+      <div class="progress-bar"><div></div></div>
+      <div class="wizard-step active" data-step="1">
+        <h3>Step 1: Your Details</h3>
+        <input
+          type="text"
+          placeholder="Full Name"
+          aria-label="Full Name"
+          required
+        />
+        <input
+          type="tel"
+          placeholder="Phone Number"
+          aria-label="Phone Number"
+          required
+        />
+        <input
+          type="text"
+          placeholder="Address"
+          aria-label="Address"
+          required
+        />
+        <div class="wizard-nav">
+          <button type="button" class="btn" onclick="nextStep(2)">Next</button>
         </div>
       </div>
-      <div class="testimonial">
-        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Rahul Verma">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>"Fast, affordable, and top-notch."</p>
-          <strong>— Rahul Verma</strong>
+      <div class="wizard-step" data-step="2">
+        <h3>Step 2: Choose Service</h3>
+        <select id="service" aria-label="Select Service" required>
+          <option value="" disabled selected>Select Service</option>
+          <option value="wash">Wash & Fold (₹100/kg)</option>
+          <option value="dry">Dry Cleaning (₹200/item)</option>
+          <option value="eco">Eco Wash (₹150/kg)</option>
+          <option value="alter">Alterations (₹300/item)</option>
+          <option value="custom">Custom Tailoring (₹500/item)</option>
+        </select>
+        <input
+          type="number"
+          id="quantity"
+          placeholder="Quantity (e.g., 2 kg or items)"
+          aria-label="Quantity"
+          min="1"
+          required
+        />
+        <div class="pricing-preview">Estimated Cost: ₹0</div>
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="prevStep(1)">
+            Back
+          </button>
+          <button type="button" class="btn" onclick="nextStep(3)">Next</button>
         </div>
       </div>
-      <div class="slider-nav">
-        <button aria-label="Previous testimonial" onclick="changeTestimonial(-1)"><i class="fas fa-chevron-left"></i></button>
-        <button aria-label="Next testimonial" onclick="changeTestimonial(1)"><i class="fas fa-chevron-right"></i></button>
+      <div class="wizard-step" data-step="3">
+        <h3>Step 3: Schedule & Notes</h3>
+        <input type="datetime-local" aria-label="Pickup Time" required />
+        <textarea
+          placeholder="Special Instructions (e.g., delicate fabrics)"
+          aria-label="Special Instructions"
+          rows="4"
+        ></textarea>
+        <div class="pricing-preview">Estimated Cost: ₹0</div>
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-outline" onclick="prevStep(2)">
+            Back
+          </button>
+          <button type="button" class="btn" onclick="submitBooking()">
+            Book Now
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="cta" id="cta">
-    <h2>Your Wardrobe Deserves the Best</h2>
-    <p>First order <strong>20% OFF</strong> – book now!</p>
-    <a href="#booking" class="btn" style="background:white;color:var(--primary);">Schedule Now</a>
-  </section>
+    <!-- Tracker Section -->
+    <section class="section tracker" id="tracker">
+      <h2 class="section-title">Track Your Order</h2>
+      <div class="tracker-form">
+        <input
+          type="text"
+          id="orderId"
+          placeholder="Enter Order ID"
+          aria-label="Order ID"
+        />
+        <button class="btn" onclick="loadTracking()">Track</button>
+      </div>
+      <div id="map"></div>
+    </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 TailorOne. All rights reserved. | <a href="tel:+919876543210">+91 98765 43210</a> | <a href="mailto:hello@tailorone.co.in">hello@tailorone.co.in</a></p>
-  </footer>
+    <!-- How It Works -->
+    <section class="section" id="how">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Schedule</h3>
+          <p>Pick a time. We arrive at your door.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-tshirt"></i>
+          <h3>Clean & Tailor</h3>
+          <p>Expert wash or tailoring with care.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-truck"></i>
+          <h3>Delivered</h3>
+          <p>Fresh clothes, delivered fast.</p>
+        </div>
+      </div>
+    </section>
 
-  <script>
-    // Dark Mode
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
-    }
-    if (localStorage.getItem('darkMode') === 'true') {
-      document.body.classList.add('dark-mode');
-    }
+    <!-- Services -->
+    <section class="section services" id="services">
+      <h2 class="section-title">Our Services</h2>
+      <div class="service-grid">
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-soap"></i>
+              <h3>Wash & Fold</h3>
+            </div>
+            <div class="service-back">
+              <p>Laundry done right, folded perfectly.</p>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-snowflake"></i>
+              <h3>Dry Cleaning</h3>
+            </div>
+            <div class="service-back">
+              <p>Delicate care for your finest wear.</p>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-leaf"></i>
+              <h3>Eco Wash</h3>
+            </div>
+            <div class="service-back">
+              <p>Sustainable cleaning, planet-friendly.</p>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-cut"></i>
+              <h3>Alterations</h3>
+            </div>
+            <div class="service-back">
+              <p>Perfect fits with expert adjustments.</p>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-ruler"></i>
+              <h3>Custom Tailoring</h3>
+            </div>
+            <div class="service-back">
+              <p>Bespoke fits crafted just for you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="service">
+          <div class="service-inner">
+            <div class="service-front">
+              <i class="fas fa-shipping-fast"></i>
+              <h3>Pickup & Delivery</h3>
+            </div>
+            <div class="service-back">
+              <p>Doorstep service, hassle-free.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    // 3D Hero Animation (Three.js)
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('hero-canvas'), alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.position.z = 5;
+    <!-- Testimonials -->
+    <section class="section testimonials" id="testimonials">
+      <h2 class="section-title">Loved by Customers</h2>
+      <div class="testimonial-slider">
+        <div class="testimonial active">
+          <img
+            src="https://randomuser.me/api/portraits/men/32.jpg"
+            alt="Aman Raj"
+          />
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"Laundry back in a day, perfectly folded!"</p>
+            <strong>— Aman Raj</strong>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img
+            src="https://randomuser.me/api/portraits/women/44.jpg"
+            alt="Priya Sharma"
+          />
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"My jeans fit like a dream now!"</p>
+            <strong>— Priya Sharma</strong>
+          </div>
+        </div>
+        <div class="testimonial">
+          <img
+            src="https://randomuser.me/api/portraits/men/65.jpg"
+            alt="Rahul Verma"
+          />
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"Fast, affordable, and top-notch."</p>
+            <strong>— Rahul Verma</strong>
+          </div>
+        </div>
+        <div class="slider-nav">
+          <button
+            aria-label="Previous testimonial"
+            onclick="changeTestimonial(-1)"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button aria-label="Next testimonial" onclick="changeTestimonial(1)">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
 
-    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
-    const material = new THREE.MeshBasicMaterial({ color: 0x10B981, wireframe: true });
-    const torusKnot = new THREE.Mesh(geometry, material);
-    scene.add(torusKnot);
+    <!-- CTA -->
+    <section class="cta" id="cta">
+      <h2>Your Wardrobe Deserves the Best</h2>
+      <p>First order <strong>20% OFF</strong> – book now!</p>
+      <a
+        href="#booking"
+        class="btn"
+        style="background: white; color: var(--primary)"
+        >Schedule Now</a
+      >
+    </section>
 
-    function animateHero() {
-      requestAnimationFrame(animateHero);
-      torusKnot.rotation.x += 0.01;
-      torusKnot.rotation.y += 0.01;
-      renderer.render(scene, camera);
-    }
-    animateHero();
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 TailorOne. All rights reserved. |
+        <a href="tel:+919876543210">+91 98765 43210</a> |
+        <a href="mailto:hello@tailorone.co.in">hello@tailorone.co.in</a>
+      </p>
+    </footer>
+
+    <script>
+      // Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "darkMode",
+          document.body.classList.contains("dark-mode")
+        );
+      }
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+      }
+
+      // 3D Hero Animation (Three.js)
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+      );
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("hero-canvas"),
+        alpha: true,
+      });
       renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      camera.position.z = 5;
 
-    // Google Maps Tracker
-    let map, marker;
-    function initMap() {
-      map = new google.maps.Map(document.getElementById('map'), {
-        zoom: 12,
-        center: { lat: 19.0760, lng: 72.8777 }, // Mumbai
+      const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+      const material = new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        wireframe: true,
       });
-    }
-    function loadTracking() {
-      const orderId = document.getElementById('orderId').value;
-      if (!orderId) {
-        alert('Please enter a valid Order ID');
-        return;
+      const torusKnot = new THREE.Mesh(geometry, material);
+      scene.add(torusKnot);
+
+      function animateHero() {
+        requestAnimationFrame(animateHero);
+        torusKnot.rotation.x += 0.01;
+        torusKnot.rotation.y += 0.01;
+        renderer.render(scene, camera);
       }
-      // Simulated driver location (replace with backend API call)
-      const driverLocation = { lat: 19.0760 + (Math.random() - 0.5) * 0.05, lng: 72.8777 + (Math.random() - 0.5) * 0.05 };
-      if (marker) marker.setMap(null);
-      marker = new google.maps.Marker({
-        position: driverLocation,
-        map: map,
-        title: 'Your Driver',
-        icon: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png'
+      animateHero();
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
       });
-      map.setCenter(driverLocation);
-      // Simulate real-time updates (replace with WebSocket or polling)
-      setInterval(() => {
-        const newPos = {
-          lat: driverLocation.lat + (Math.random() - 0.5) * 0.001,
-          lng: driverLocation.lng + (Math.random() - 0.5) * 0.001
+
+      // Google Maps Tracker
+      let map, marker;
+      function initMap() {
+        map = new google.maps.Map(document.getElementById("map"), {
+          zoom: 12,
+          center: { lat: 19.076, lng: 72.8777 }, // Mumbai
+        });
+      }
+      function loadTracking() {
+        const orderId = document.getElementById("orderId").value;
+        if (!orderId) {
+          alert("Please enter a valid Order ID");
+          return;
+        }
+        // Simulated driver location (replace with backend API call)
+        const driverLocation = {
+          lat: 19.076 + (Math.random() - 0.5) * 0.05,
+          lng: 72.8777 + (Math.random() - 0.5) * 0.05,
         };
-        marker.setPosition(newPos);
-        map.setCenter(newPos);
-      }, 5000);
-    }
-
-    // GSAP Animations
-    gsap.from('.hero-content', { opacity: 0, y: 50, duration: 1, delay: 0.5 });
-    gsap.from('.step', {
-      scrollTrigger: { trigger: '.steps', start: 'top 80%' },
-      opacity: 0,
-      y: 100,
-      stagger: 0.2,
-      duration: 0.8
-    });
-    gsap.from('.service', {
-      scrollTrigger: { trigger: '.service-grid', start: 'top 80%' },
-      opacity: 0,
-      scale: 0.8,
-      stagger: 0.1,
-      duration: 0.6
-    });
-    gsap.from('#map', {
-      scrollTrigger: { trigger: '.tracker', start: 'top 80%' },
-      opacity: 0,
-      y: 50,
-      duration: 1
-    });
-
-    // Sticky CTA
-    window.addEventListener('scroll', () => {
-      const cta = document.querySelector('.sticky-cta');
-      if (window.scrollY > 300) cta.classList.add('visible');
-      else cta.classList.remove('visible');
-    });
-
-    // Booking Wizard
-    let currentStep = 1;
-    const steps = document.querySelectorAll('.wizard-step');
-    const progress = document.querySelector('.progress-bar div');
-    function updateProgress() {
-      progress.style.width = `${(currentStep / steps.length) * 100}%`;
-    }
-    function nextStep(step) {
-      steps[currentStep - 1].classList.remove('active');
-      currentStep = step;
-      steps[currentStep - 1].classList.add('active');
-      updateProgress();
-    }
-    function prevStep(step) {
-      steps[currentStep - 1].classList.remove('active');
-      currentStep = step;
-      steps[currentStep - 1].classList.add('active');
-      updateProgress();
-    }
-
-    // Pricing Calculator
-    const serviceSelect = document.getElementById('service');
-    const quantityInput = document.getElementById('quantity');
-    const pricingPreviews = document.querySelectorAll('.pricing-preview');
-    const pricing = {
-      wash: 100,
-      dry: 200,
-      eco: 150,
-      alter: 300,
-      custom: 500
-    };
-    function updatePricing() {
-      const service = serviceSelect.value;
-      const quantity = parseInt(quantityInput.value) || 0;
-      const cost = service ? pricing[service] * quantity : 0;
-      pricingPreviews.forEach(preview => {
-        preview.textContent = `Estimated Cost: ₹${cost}`;
-      });
-    }
-    serviceSelect?.addEventListener('change', updatePricing);
-    quantityInput?.addEventListener('input', updatePricing);
-
-    // AI Service Recommender
-    function recommendService() {
-      const instructions = document.querySelector('textarea')?.value.toLowerCase();
-      if (!instructions) return;
-      const keywords = {
-        delicate: 'dry',
-        eco: 'eco',
-        fit: 'alter',
-        custom: 'custom',
-        quick: 'wash'
-      };
-      const recommended = Object.keys(keywords).find(key => instructions.includes(key));
-      if (recommended) {
-        serviceSelect.value = keywords[recommended];
-        updatePricing();
-        alert(`We recommend our ${serviceSelect.options[serviceSelect.selectedIndex].text} for your needs!`);
+        if (marker) marker.setMap(null);
+        marker = new google.maps.Marker({
+          position: driverLocation,
+          map: map,
+          title: "Your Driver",
+          icon: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+        });
+        map.setCenter(driverLocation);
+        // Simulate real-time updates (replace with WebSocket or polling)
+        setInterval(() => {
+          const newPos = {
+            lat: driverLocation.lat + (Math.random() - 0.5) * 0.001,
+            lng: driverLocation.lng + (Math.random() - 0.5) * 0.001,
+          };
+          marker.setPosition(newPos);
+          map.setCenter(newPos);
+        }, 5000);
       }
-    }
-    document.querySelector('textarea')?.addEventListener('input', recommendService);
 
-    // Booking Submission
-    function submitBooking() {
-      const data = {
-        name: document.querySelector('input[placeholder="Full Name"]').value,
-        phone: document.querySelector('input[placeholder="Phone Number"]').value,
-        address: document.querySelector('input[placeholder="Address"]').value,
-        service: serviceSelect.value,
-        quantity: quantityInput.value,
-        datetime: document.querySelector('input[type="datetime-local"]').value,
-        instructions: document.querySelector('textarea').value
-      };
-      const message = `Booking: ${data.name} | ${data.phone} | ${data.address} | ${data.service} | ${data.quantity} items | ${data.datetime} | ${data.instructions}`;
-      window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`);
-      steps.forEach(step => step.classList.remove('active'));
-      currentStep = 1;
-      steps[0].classList.add('active');
-      updateProgress();
-      alert('Booking sent via WhatsApp! Track your order below.');
-      window.location.hash = 'tracker';
-    }
-
-    // Testimonial Slider
-    let currentTestimonial = 0;
-    const testimonials = document.querySelectorAll('.testimonial');
-    function changeTestimonial(direction) {
-      testimonials[currentTestimonial].classList.remove('active');
-      currentTestimonial = (currentTestimonial + direction + testimonials.length) % testimonials.length;
-      testimonials[currentTestimonial].classList.add('active');
-    }
-    let autoSlide = setInterval(() => changeTestimonial(1), 5000);
-    document.querySelector('.testimonial-slider').addEventListener('touchstart', () => clearInterval(autoSlide));
-    document.querySelector('.testimonial-slider').addEventListener('touchend', () => {
-      autoSlide = setInterval(() => changeTestimonial(1), 5000);
-    });
-
-    // Haptic Feedback (Mobile)
-    document.querySelectorAll('.btn, .service').forEach(el => {
-      el.addEventListener('click', () => {
-        if (navigator.vibrate) navigator.vibrate(50);
+      // GSAP Animations
+      gsap.from(".hero-content", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        delay: 0.5,
       });
-    });
-  </script>
-</body>
+      gsap.from(".step", {
+        scrollTrigger: { trigger: ".steps", start: "top 80%" },
+        opacity: 0,
+        y: 100,
+        stagger: 0.2,
+        duration: 0.8,
+      });
+      gsap.from(".service", {
+        scrollTrigger: { trigger: ".service-grid", start: "top 80%" },
+        opacity: 0,
+        scale: 0.8,
+        stagger: 0.1,
+        duration: 0.6,
+      });
+      gsap.from("#map", {
+        scrollTrigger: { trigger: ".tracker", start: "top 80%" },
+        opacity: 0,
+        y: 50,
+        duration: 1,
+      });
+
+      // Sticky CTA
+      window.addEventListener("scroll", () => {
+        const cta = document.querySelector(".sticky-cta");
+        if (window.scrollY > 300) cta.classList.add("visible");
+        else cta.classList.remove("visible");
+      });
+
+      // Booking Wizard
+      let currentStep = 1;
+      const steps = document.querySelectorAll(".wizard-step");
+      const progress = document.querySelector(".progress-bar div");
+      function updateProgress() {
+        progress.style.width = `${(currentStep / steps.length) * 100}%`;
+      }
+      function nextStep(step) {
+        steps[currentStep - 1].classList.remove("active");
+        currentStep = step;
+        steps[currentStep - 1].classList.add("active");
+        updateProgress();
+      }
+      function prevStep(step) {
+        steps[currentStep - 1].classList.remove("active");
+        currentStep = step;
+        steps[currentStep - 1].classList.add("active");
+        updateProgress();
+      }
+
+      // Pricing Calculator
+      const serviceSelect = document.getElementById("service");
+      const quantityInput = document.getElementById("quantity");
+      const pricingPreviews = document.querySelectorAll(".pricing-preview");
+      const pricing = {
+        wash: 100,
+        dry: 200,
+        eco: 150,
+        alter: 300,
+        custom: 500,
+      };
+      function updatePricing() {
+        const service = serviceSelect.value;
+        const quantity = parseInt(quantityInput.value) || 0;
+        const cost = service ? pricing[service] * quantity : 0;
+        pricingPreviews.forEach((preview) => {
+          preview.textContent = `Estimated Cost: ₹${cost}`;
+        });
+      }
+      serviceSelect?.addEventListener("change", updatePricing);
+      quantityInput?.addEventListener("input", updatePricing);
+
+      // AI Service Recommender
+      function recommendService() {
+        const instructions = document
+          .querySelector("textarea")
+          ?.value.toLowerCase();
+        if (!instructions) return;
+        const keywords = {
+          delicate: "dry",
+          eco: "eco",
+          fit: "alter",
+          custom: "custom",
+          quick: "wash",
+        };
+        const recommended = Object.keys(keywords).find((key) =>
+          instructions.includes(key)
+        );
+        if (recommended) {
+          serviceSelect.value = keywords[recommended];
+          updatePricing();
+          alert(
+            `We recommend our ${
+              serviceSelect.options[serviceSelect.selectedIndex].text
+            } for your needs!`
+          );
+        }
+      }
+      document
+        .querySelector("textarea")
+        ?.addEventListener("input", recommendService);
+
+      // Booking Submission
+      function submitBooking() {
+        const data = {
+          name: document.querySelector('input[placeholder="Full Name"]').value,
+          phone: document.querySelector('input[placeholder="Phone Number"]')
+            .value,
+          address: document.querySelector('input[placeholder="Address"]').value,
+          service: serviceSelect.value,
+          quantity: quantityInput.value,
+          datetime: document.querySelector('input[type="datetime-local"]')
+            .value,
+          instructions: document.querySelector("textarea").value,
+        };
+        const message = `Booking: ${data.name} | ${data.phone} | ${data.address} | ${data.service} | ${data.quantity} items | ${data.datetime} | ${data.instructions}`;
+        window.open(
+          `https://wa.me/919876543210?text=${encodeURIComponent(message)}`
+        );
+        steps.forEach((step) => step.classList.remove("active"));
+        currentStep = 1;
+        steps[0].classList.add("active");
+        updateProgress();
+        alert("Booking sent via WhatsApp! Track your order below.");
+        window.location.hash = "tracker";
+      }
+
+      // Testimonial Slider
+      let currentTestimonial = 0;
+      const testimonials = document.querySelectorAll(".testimonial");
+      function changeTestimonial(direction) {
+        testimonials[currentTestimonial].classList.remove("active");
+        currentTestimonial =
+          (currentTestimonial + direction + testimonials.length) %
+          testimonials.length;
+        testimonials[currentTestimonial].classList.add("active");
+      }
+      let autoSlide = setInterval(() => changeTestimonial(1), 5000);
+      document
+        .querySelector(".testimonial-slider")
+        .addEventListener("touchstart", () => clearInterval(autoSlide));
+      document
+        .querySelector(".testimonial-slider")
+        .addEventListener("touchend", () => {
+          autoSlide = setInterval(() => changeTestimonial(1), 5000);
+        });
+
+      // Haptic Feedback (Mobile)
+      document.querySelectorAll(".btn, .service").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (navigator.vibrate) navigator.vibrate(50);
+        });
+      });
+    </script>
+  </body>
 </html>
